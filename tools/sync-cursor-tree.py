@@ -34,6 +34,7 @@ SKIP_PREFIXES = {
     "agent-memory/": "Claude agent memory (memory: project). Cursor has no equivalent.",
     "references/.sync-accepted": "Claude-side hash ledger for the old by-hand sync. Meaningless for a generated tree.",
     "gestalt/": "Runtime logs written by hooks (health.log). Not configuration.",
+    "user-rules/": "User-level Claude rules, linked into ~/.claude/rules/ by tools/install.sh so they load in every folder. Cursor has no user-level rules directory.",
 }
 # Files that exist in claude-tree/ but are deliberately NOT generated. The existing `.cursor/` copy
 # is Cursor-native adaptation (a different mechanism, not an older version), so it is kept as is and

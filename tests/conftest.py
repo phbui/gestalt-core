@@ -78,6 +78,13 @@ def _config_module_is_restored():
             mod.__dict__.update(state)
 
 
+# Git exports GIT_DIR, GIT_WORK_TREE and GIT_INDEX_FILE into a hook's environment when a push starts from a linked worktree. A test
+# that then runs `git -C <tmp repo> ...` writes into the real repository instead of its fixture (2026-11-22: a pre-push run from a
+# side worktree set core.bare = true and user.email = t@example.com in the checkout's .git/config). Drop them before any test runs.
+for _k in [k for k in os.environ if k.startswith("GIT_") and k not in ("GIT_EDITOR", "GIT_TERMINAL_PROMPT", "GIT_SSH_COMMAND", "GIT_ASKPASS")]:
+    del os.environ[_k]
+
+
 @pytest.fixture(autouse=True)
 def _gestalt_env_is_restored():
     """Every GESTALT_* variable is put back after each test. The code under test writes some without monkeypatch (beir_bench exports

@@ -20,4 +20,4 @@ Hard-wrapped source is an AI tell. It makes diffs unreadable, since one edited w
 - Structural lines stay on their own lines. In LaTeX that means `\begin{...}`, `\end{...}`, `\item`, `\section`, `\label`, `\caption`'s enclosing environment, display math delimiters, and table rows ending in `\\`. Unwrapping prose never collapses structure.
 - A 2,000-character paragraph on one line is correct.
 
-Related: the-relevant-entry records the same one-paragraph-one-line habit in the user's own manuscript prose; the mismatch shows when generated text is pasted beside his.
+Related: the-relevant-entry.

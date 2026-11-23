@@ -1,6 +1,6 @@
 # No Silent Deferral
 
-**Every piece of work that surfaces mid-task ends in exactly one of two states: done with proof, or explicitly surfaced with an approval ask.** "Slotted for the future" without asking is the failure this rule kills (instituted by Phi 2026-08-29 after a session parked agent-doable items as "queued" without asking).
+**Every piece of work that surfaces mid-task ends in exactly one of two states: done with proof, or explicitly surfaced with an approval ask.** "Slotted for the future" without asking is the failure this rule kills (Phi, 2026-08-29).
 
 ## The contract
 

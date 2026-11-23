@@ -8,3 +8,4 @@ tests/test_dual_agent_parity.py
 tests/test_skill_metadata.py
 tests/test_live_index_guard.py
 tests/test_export_tests_reference_shipped_tools.py
+tests/test_git_env_scrubbed.py
