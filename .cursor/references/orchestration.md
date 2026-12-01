@@ -39,6 +39,8 @@ Claude Code can go up to **6 subagents per wave** or use **Agent Teams (3-5 team
 
 When writing a skill, use 4 as your default unless you know the skill is Claude Code-only. See `claude-orchestration.md` for Claude-specific guidance.
 
+Agent count bounds API parallelism only. Where compute-heavy agents run is set by `fleet-playbook.md`.
+
 If work requires more than the per-wave limit:
 - Batch into waves
 - Process waves sequentially

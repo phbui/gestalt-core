@@ -38,7 +38,7 @@ Never declare "done" based on effort spent. Done = ALL requirements addressed AN
    a. Write code following the SDD design
    b. Follow existing codebase conventions (naming, structure, patterns, test framework)
    c. Write tests that verify requirement acceptance criteria
-   d. Run tests to confirm they pass
+   d. Run tests to confirm they pass, on the host named in your prompt. If no host was named, run them locally and say so in your report.
 5. Update the SDD after completing each significant step:
    - Progress Tracking: update requirement statuses
    - Implementation Log: add dated entry

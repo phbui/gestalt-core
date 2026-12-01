@@ -84,7 +84,7 @@ Construct an enhanced version of the request that includes:
 
 **Then gate: is this direct-execution?** If there is one ask, or every ask needs the last ask's output, state "Direct execution — no agents" and skip the rest of Step 4. Otherwise score. A direct-execution verdict binds only this request. Re-score the next `/prompt` from scratch. Token cost is not a gate for Phi (2026-11-05).
 
-Reason about the task across 9 dimensions, then *derive* the team shape from the scores. Do not pick from a fixed strategy list.
+Reason about the task across 10 dimensions, then *derive* the team shape from the scores. Do not pick from a fixed strategy list.
 
 Score the task:
 
@@ -98,6 +98,7 @@ Score the task:
 | **Inter-agent collaboration** | one-shot / debate / handoff | Subagents vs Agent Team |
 | **Hallucination risk** | low / medium / high | Discipline-block strength, CitationAgent injection, quote-extraction prerequisite, 1M-vs-200K context, effort level (see the-relevant-entry) |
 | **Latency sensitivity** | blocking / async | Foreground vs `run_in_background`; whether to prefer fewer, faster agents |
+| **Compute placement** | none / local / hub-cpu / hub-gpu / multi-node | Host per agent, the sizing line, the builder test command |
 | **Cost ceiling** | unconstrained (Phi's default, Max plus API credits) / budget-capped only when he says so | Model tier selection; agent count; whether to skip optional agents |
 
 Derive team shape using these authoritative rules:
@@ -139,6 +140,7 @@ Derive team shape using these authoritative rules:
     - Each agent prompt MUST include the abstain rule: "Return `NO FINDINGS` if your scope is clean — preferred over speculation."
     - Forbidden phrasings (do NOT include in agent prompts): "target N findings", "be exhaustive", "find at least", "read every line" without a ceiling. These convert uncertainty into fabrication (primary research: Anthropic Multi-Agent Research System budgets tool calls, not findings).
     - For irreversible refactors driven by audit results, add a Disprove-the-Finding validator pass before fix batches.
+11. **Placement** — if any agent runs tests, training or a long CPU job, run the fleet inventory first (`gestalt/.claude/references/fleet-playbook.md`). Spawn a planner subagent for a campaign. Put the exact `ssh hub` test command and the rsync step in that agent's prompt.
 
 Then emit a concrete **Team Manifest** with one row per agent:
 
@@ -148,6 +150,7 @@ Team Manifest:
   Scope: <files / topic boundary>
   Tools: <allowlist or "default">
   Isolation: <worktree | none>
+  Host: <local | hub | resident-hub>
   Mode: <foreground | background>
   Context: <200K | 1M>             ← default 200K; choose 1M only when scope demands >100K of input material
   Thinking: <adaptive | off>       ← adaptive for verification/synthesis on Opus-tier models; (re-verified on Opus 4.8/Fable 5, 2026-07-02) ← Opus-tier only; omit for Sonnet/Haiku agents
@@ -178,6 +181,7 @@ If 0 agents are warranted, state "Direct execution — no agents" and proceed in
 - [ ] **1M context variant when 200K would suffice** — extended-RoPE regime degrades attention even at low fill; only choose 1M when scope demands >100K input tokens
 - [ ] **Default `effort` on a verifier subagent on Opus-tier models** — defaults are high (xhigh specifically for Opus 4.7 in Claude Code; Opus 4.8 and Fable 5 default to high on all surfaces). A medium-effort default regression shipped 2026-03-04 and was reverted 2026-04-07 (historical context — https://www.anthropic.com/engineering/april-23-postmortem). Defaults have changed twice in 2026 — pin effort explicitly rather than relying on defaults; explicitly set `effort: "xhigh"` for verifiers and synthesizers
 - [ ] **`tool_choice: any` or `{type: "tool"}` with thinking enabled** — returns a 400 error, not a silent disabling of thinking. `tool_choice: auto` and `tool_choice: none` are both compatible with thinking — use one of those for thinking-enabled agents
+- [ ] Compute-heavy agents with no host named in the prompt
 - [ ] Same-file writes across agents without worktree isolation
 - [ ] Spawning a team for asks that each need the previous ask's output
 - [ ] Judging a multi-ask request as one pipeline without listing the asks first
@@ -307,7 +311,7 @@ If the user confirms:
 - If caveman is active and gestalt writes are involved, ensure the write safeguard is included in every agent prompt that touches gestalt files
 
 If the user wants changes:
-- Re-score the task across the 9 dimensions, regenerate the Team Manifest, then re-present
+- Re-score the task across the 10 dimensions, regenerate the Team Manifest, then re-present
 
 ### Key Rules
 

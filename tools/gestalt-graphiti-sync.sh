@@ -271,10 +271,15 @@ fi
 
 # --- GPU lease admission (see header). Fail open: an absent tool or a dead ssh must not stop ingest. ---
 _lease_host="${GRAPHITI_URL#*://}"; _lease_host="${_lease_host%%[/:]*}"
+# The hub's non-interactive ssh shell has no ~/.local/bin on its PATH, so the remote command names gpu-lease by its
+# path, which the remote shell expands (GESTALT_SYNC_REMOTE_LEASE overrides it). A local run falls back to the same path.
 _lease_cmd() {
     case "$_lease_host" in
-        localhost|127.0.0.1|"$(hostname 2>/dev/null)"|"$(hostname -s 2>/dev/null)") command -v gpu-lease >/dev/null 2>&1 || return 127; gpu-lease "$@" ;;
-        *) ssh -o BatchMode=yes -o ConnectTimeout=5 "$_lease_host" gpu-lease "$@" ;;
+        localhost|127.0.0.1|"$(hostname 2>/dev/null)"|"$(hostname -s 2>/dev/null)")
+            local b
+            b=$(command -v gpu-lease 2>/dev/null) || { [ -x "$HOME/.local/bin/gpu-lease" ] && b="$HOME/.local/bin/gpu-lease"; } || return 127
+            "$b" "$@" ;;
+        *) ssh -o BatchMode=yes -o ConnectTimeout=5 "$_lease_host" "${GESTALT_SYNC_REMOTE_LEASE:-\$HOME/.local/bin/gpu-lease}" "$@" ;;
     esac
 }
 if [ "${GESTALT_SYNC_IGNORE_LEASE:-0}" != "1" ]; then

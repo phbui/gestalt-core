@@ -35,6 +35,14 @@ VERIFICATION GATE:
 - Before returning, re-read each step of YOUR TASK.
 - Count completed/total. Confirm a Source slot is filled on every claim row.
 - If incomplete, fix or explain — do not silently skip.
+
+ORCHESTRATION (applies to you and to every agent you spawn):
+- Before spawning agents or starting a multi-part job, plan it with the /prompt
+  skill (gestalt/.cursor/skills/prompt/SKILL.md): decompose, score, derive the
+  team, use its type and model matrix, and run independent work in parallel.
+- Share resources: check what is running, use the locks and hosts your brief
+  names, keep heavy compute off the laptop, and clean up what you start.
+- Embed this whole <discipline> block, unchanged, in every worker prompt you write.
 </discipline>
 ```
 
